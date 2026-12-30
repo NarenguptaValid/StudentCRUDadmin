@@ -51,12 +51,22 @@ let initializationPromise;
 const initializeDatabase = () => {
  if (!initializationPromise) {
  initializationPromise = (async () => {
+ if (!process.env.MONGO_URI) {
+ throw new Error("MONGO_URI must be set in backend/.env");
+ }
+ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+ throw new Error("JWT_SECRET must be set to a random value of at least 32 characters");
+ }
  await connectDB();
  await seedUsers();
  })();
  }
  return initializationPromise;
 };
+
+app.get("/", (req, res) => {
+ res.send("Student CRUD REST API is Running");
+});
 
 // Initialize MongoDB before processing API requests
 app.use(async (req, res, next) => {
@@ -71,10 +81,6 @@ app.use(async (req, res, next) => {
  }
 });
 
-app.get("/", (req, res) => {
- res.send("Student CRUD REST API is Running");
-});
-
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/students", require("./routes/studentRoutes"));
 
@@ -82,7 +88,7 @@ const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
  app.listen(PORT, () => {
- console.log(Server running on port ${PORT});
+ console.log(`Server running on port ${PORT}`);
  });
 }
 

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { background: #f1f5f9; margin: 0; padding: 20px; font-family: Arial, sans-serif; }
+.container { background: #fff; border-radius: 10px; max-width: 1200px; margin: auto; padding: 25px; box-shadow: 0 3px 12px #0000001a; }
+h1 { text-align: center; color: #1e3a8a; }
+h2 { color: #334155; margin-top: 25px; }
+form { grid-template-columns: repeat(2, 1fr); gap: 12px; display: grid; }
+input { border: 1px solid #cbd5e1; border-radius: 5px; padding: 12px; font-size: 15px; }
+button { color: #fff; cursor: pointer; background: #2563eb; border: none; border-radius: 5px; margin: 3px; padding: 10px 15px; }
+button:hover { opacity: .85; }
+.clear { background: #64748b; }
+.edit { background: #16a34a; }
+.delete { background: #dc2626; }
+.message { color: #166534; background: #dcfce7; border-radius: 5px; padding: 10px; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+th, td { text-align: left; border: 1px solid #cbd5e1; padding: 12px; }
+th { color: #fff; background: #1e40af; }
+tr:nth-child(2n) { background: #f8fafc; }
+@media (width <= 768px) {
+  form { grid-template-columns: 1fr; }
+  .container { overflow-x: auto; }
+}
+.top-bar { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; display: flex; }
+.welcome { color: #334155; font-weight: 600; }
+.role-label { color: #fff; border-radius: 4px; margin-left: 10px; padding: 4px 9px; font-size: 12px; font-weight: 700; display: inline-block; }
+.admin-role { background: #1e40af; }
+.user-role { background: #0f766e; }
+.logout { background: #475569; }
+.login-container { max-width: 650px; margin-top: 40px; }
+.login-form { grid-template-columns: 1fr; }
+.login-form button { min-height: 42px; }
+.error-message { color: #991b1b; background: #fee2e2; }
